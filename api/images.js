@@ -71,3 +71,6 @@ async function handler(req,res){
 }
 module.exports=handler;
 module.exports.imageType=imageType;
+module.exports.identity=identity;
+module.exports.permissions=permissions;
+module.exports.storage=storage;

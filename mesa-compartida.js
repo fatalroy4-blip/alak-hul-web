@@ -160,10 +160,12 @@ if(mountPoints.length){
     let next=await changeFn(data,transaction);
     if(!next)return;
     next=window.alakCombatEffects?.normalize(next,data)||next;
+    const turnKey=value=>JSON.stringify([!!value.started,value.round,value.roster?.[value.turnIndex||0]?.id,value.effectTurns?.[value.roster?.[value.turnIndex||0]?.id]]);
+    if(turnKey(next)!==turnKey(data)||next.turnRestart!==data.turnRestart)next.turnEvent={id:uid(),at:serverTimestamp()};
     committed=next;
     transaction.set(ref,{...next,updatedAt:serverTimestamp(),updatedBy:current.uid});
    });
-   if(committed){info=parse(committed);render();}
+   if(committed){info=parse(committed);render();window.alakTurnNotifications?.receive(info);void window.alakTurnNotifications?.send(info);}
    warn("✓ Campaña sincronizada");return true;
   }catch(e){warn("No se pudo guardar en la mesa: "+(e.code||e.message));return false;}
   finally{saving=false}
@@ -176,7 +178,7 @@ if(mountPoints.length){
   const next=changeFn(info);if(!next)return;
   info=parse(next);localCombat=true;
   window.alakApplyEncounterRoster?.(info.roster,info.started,info.turnIndex);render();
-  const saved=await edit(s=>({...s,roster:next.roster,round:next.round,turnIndex:next.turnIndex,started:next.started,effectTurns:next.effectTurns||s.effectTurns||{},selectionInitialized:true,...(next.participantCatalog?{participantCatalog:next.participantCatalog}:{})}));
+  const saved=await edit(s=>({...s,roster:next.roster,round:next.round,turnIndex:next.turnIndex,started:next.started,effectTurns:next.effectTurns||s.effectTurns||{},turnRestart:next.turnRestart||s.turnRestart||null,selectionInitialized:true,...(next.participantCatalog?{participantCatalog:next.participantCatalog}:{})}));
   if(saved){localCombat=false;window.alakApplyEncounterRoster?.(info.roster,info.started,info.turnIndex);render();}
   else{warn('Combate local: el cambio NO se sincronizó con el DM. Revisa la conexión o los permisos de Firebase.');}
  }
@@ -286,7 +288,7 @@ if(mountPoints.length){
   const controls=create("div","mc-actions");
   if(isAdmin){
    controls.append(
-    makeBtn("▶",()=>{const selected=window.alakEncounterParticipants?.()||[];if(!selected.length&&!info.roster.length){warn("Selecciona participantes antes de iniciar el combate.");return}if(info.started&& !confirm("¿Reiniciar el combate desde el primer participante?"))return;void editCombat(s=>({...s,roster:(selected.length?selected.map(p=>({...s.roster.find(old=>old.id===p.id||old.name===p.name),...p})):s.roster).slice(),selectionInitialized:true,started:true,round:1,turnIndex:0}))}),
+    makeBtn("▶",()=>{const selected=window.alakEncounterParticipants?.()||[];if(!selected.length&&!info.roster.length){warn("Selecciona participantes antes de iniciar el combate.");return}if(info.started&& !confirm("¿Reiniciar el combate desde el primer participante?"))return;void editCombat(s=>({...s,roster:(selected.length?selected.map(p=>({...s.roster.find(old=>old.id===p.id||old.name===p.name),...p})):s.roster).slice(),selectionInitialized:true,started:true,round:1,turnIndex:0,turnRestart:uid()}))}),
     makeBtn("Siguiente turno",()=>void (quick?edit:editCombat)(s=>{
      if(!s.roster.length||s.started===false)return null;
      const next=(Number(s.turnIndex||0)+1)%Math.max(1,s.roster.length);
@@ -432,7 +434,8 @@ if(mountPoints.length){
     }else{info=parse(snap.data());warn("✓ Mesa conectada · actualizada en tiempo real")}
     window.alakApplyEncounterCatalog?.(info.participantCatalog);
     if(info.selectionInitialized)window.alakApplyEncounterRoster?.(info.roster,info.started,info.turnIndex);
-    window.alakCampaignControls?.receive(info,current.uid);window.alakCampaignControls?.mountAudio(header);
+    window.alakCampaignControls?.receive(info,current.uid);window.alakCampaignControls?.mountAudio(header);window.alakTurnNotifications?.mount(header);
+    if(!snap.metadata?.hasPendingWrites&&!snap.metadata?.fromCache){window.alakTurnNotifications?.receive(info);if(isAdmin)void window.alakTurnNotifications?.send(info);}
     render();
    },e=>{warn("Sin acceso a Campaña: revisa las reglas Firestore ('campaigns/main'). "+(e.code||""))});
    };
@@ -460,6 +463,7 @@ if(mountPoints.length){
   }catch(e){warn("No se pudo verificar rol: "+(e.code||e.message))}
  }
  onAuthStateChanged(auth,account=>{
+  void window.alakTurnNotifications?.bind(account);
   clearCampaign();
   if(cancelAccess){cancelAccess();cancelAccess=null;}accessStops.forEach(stop=>stop());accessStops=[];memberStates.clear();accountRoles.clear();hasCampaign=false;nav.hidden=true;
   if(cancelCampaign){cancelCampaign();cancelCampaign=null}
