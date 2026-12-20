@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#ffc17a" stop-opacity=".75"/><stop offset="1" stop-color="#cd6540" stop-opacity="0"/></radialGradient>
+  <linearGradient id="moon" x2=".3" y2="1"><stop stop-color="#fff0bf"/><stop offset="1" stop-color="#c87947"/></linearGradient>
+  <linearGradient id="wing" x2=".8" y2=".9"><stop stop-color="#51395e"/><stop offset=".5" stop-color="#22162f"/><stop offset="1" stop-color="#100e20"/></linearGradient>
+ </defs>
+ <circle cx="246" cy="99" r="138" fill="url(#glow)"/>
+ <g fill="none" stroke="#f6ce88" opacity=".78"><circle cx="246" cy="99" r="85"/><circle cx="246" cy="99" r="90" stroke-dasharray="1 6"/><path d="M130 99h232M246 0v199M155 8l182 182M155 190 337 8" opacity=".5"/></g>
+ <circle cx="246" cy="99" r="76" fill="url(#moon)"/>
+ <path fill="#aa5d42" opacity=".2" d="M181 70q25 6 51-11l-9 12 59-5-51 12-52 1m12 54 87-14-20 9 46-2-54 14z"/>
+ <g fill="#120e20">
+ <path d="M192 63q6-25 30-21 15 2 19 16l12 13-6-1q31 17 45 55l51 59-25-7 12 12-40-15 9 11-29-15-12-17q-17 13-37 4l-8-8 3 11-13-15q-19-20-12-50l-7 8 10-31-37 7q8-12 35-16Z"/>
+ <path d="m217 146 6 22-12 5 18-3 9 6-7-10-5-17m16-4 7 22-9 5 15-2 10 4-11-9-4-19"/>
+ <path d="M420 136q-94 34-167 29l-83 7-38-17 27 18-71 12 80-6 39-5 55 1 49 7 109-18Z"/>
+ <path d="m338 163 37-43 17-6-15 11-16 25 59-29v15Zm-10 9 36 14 14 24h12l-23-28 53-3v-9l-58 6Z"/>
+ </g>
+ <path fill="url(#wing)" stroke="#90617a" stroke-width="1.2" d="M214 91q14-21 44 0 20 15 33 44l27 34-31-16 8 9-35-14q-58-19-46-57Z"/>
+ <g fill="none" stroke="#957186" stroke-width="1.3"><path d="M222 100q7-13 24-9m-27 17q16-15 36-10m-36 15q15-11 29-8l31 29m-58-15 20-8 36 31m-50-18 11-5 31 23m-38-12 17 10m9-30 38 40m-29-39 34 40M203 63q9-12 26-9m-40 20 17-6m-9 27 9-17m-5 27 10-20"/></g>
+ <circle cx="209" cy="62" r="3" fill="#ffcb72"/><circle cx="210" cy="62" r="1.4" fill="#191122"/>
+ <g fill="#ffe2a4"><path id="star" d="m0-9 2 7 6 2-6 2-2 7-2-7-6-2 6-2Z" transform="translate(133 55)"/><path d="m360 31 2 9 8 2-8 2-2 9-2-9-8-2 8-2ZM100 115l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g>
+</svg>
