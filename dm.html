@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171022"><title>Cuaderno del DM · Alak Hul</title>
+<link rel="stylesheet" href="dm.css"><script src="firebase-config.js"></script><script type="module" src="dm.js"></script></head>
+<body><header><a href="index.html" id="back">‹ Volver a la mesa</a><span>☀ Alak Hul</span></header>
+<p id="gate" role="status">Comprobando acceso al cuaderno…</p>
+<main hidden>
+<div class="intro"><div><small>✦ PRIVADO · DM Y PROPIETARIO</small><h1>Cuaderno del DM</h1></div><button id="refresh">↻ Actualizar</button></div>
+<nav aria-label="Secciones del cuaderno"></nav>
+<div class="tools"><input id="search" type="search" aria-label="Buscar en el cuaderno" placeholder="Buscar por nombre, palabra clave o texto…"><button class="gold" id="new">＋ Crear</button></div>
+<p id="status" role="status"></p>
+<div class="layout"><aside id="list" aria-label="Entradas"></aside><article id="detail"></article></div>
+</main>
+<dialog id="editor"><form><div class="line"><h2 id="heading"></h2><button type="button" data-close aria-label="Cerrar">×</button></div>
+<div id="fields"></div>
+<label>Fotos de referencia<input type="file" id="upload" accept="image/jpeg,image/png,image/webp" multiple></label>
+<div id="previews" class="photos"></div><p id="message" role="status"></p>
+<footer><button type="button" data-close>Cancelar</button><button class="gold" type="submit">Guardar</button></footer>
+</form></dialog>
+<dialog id="viewer"><button aria-label="Cerrar imagen">×</button><img alt="Referencia ampliada"></dialog>
+</body></html>

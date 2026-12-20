@@ -52,7 +52,7 @@ async function startApp() {
   await insertScript("combat-status-data.js?v=79");
   await insertScript("combat-status.js?v=80");
   await insertScript("encounter-bridge.js?v=108");
-  await insertScript("mesa-compartida.js?v=113", true);
+  await insertScript("mesa-compartida.js?v=114", true);
   await insertScript("rules-2014-catalog.js?v=104");
   await insertScript("rules-2014-subclasses.js?v=104");
   await insertScript("rules-2014-backgrounds.js?v=50");

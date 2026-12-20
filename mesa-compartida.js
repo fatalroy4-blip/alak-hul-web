@@ -69,7 +69,7 @@ if(mountPoints.length){
    });
   }
  }
- function clearCampaign(){swords?.remove();quickDialog?.remove();swords=null;quickDialog=null;viewer?.destroy();viewer=null;if(cancelCampaign){cancelCampaign();cancelCampaign=null;}hasCampaign=false;info=defaults();for(const stop of portraitSubscriptions.values())stop();portraitSubscriptions.clear();portraitProfiles.clear();Object.values(element).forEach(p=>p.replaceChildren());nav.hidden=true;}
+ function clearCampaign(){notebook.hidden=true;swords?.remove();quickDialog?.remove();swords=null;quickDialog=null;viewer?.destroy();viewer=null;if(cancelCampaign){cancelCampaign();cancelCampaign=null;}hasCampaign=false;info=defaults();for(const stop of portraitSubscriptions.values())stop();portraitSubscriptions.clear();portraitProfiles.clear();Object.values(element).forEach(p=>p.replaceChildren());nav.hidden=true;}
  const portraitProfiles=new Map(),portraitSubscriptions=new Map();
  const participant=name=>[...info.roster,...(info.participantCatalog||[])].find(p=>p.name===name);
  window.alakParticipantUid=name=>participant(name)?.uid||null;
@@ -108,6 +108,8 @@ if(mountPoints.length){
   const b=makeBtn(label,()=>select(key,true));b.dataset.mcView=key;nav.append(b);
   const pane=create("div","mc-pane");pane.dataset.mcPane=key;main.append(pane);element[key]=pane;
  }
+ const notebook=makeBtn('✎ Cuaderno del DM',()=>location.assign(document.getElementById('workspace')?'dm.html?player':'dm.html'));
+ notebook.hidden=true;nav.append(notebook);
  root.append(header,nav,main);mountPoints.forEach((mount,i)=>{if(i===0)mount.append(root);else mount.append(root.cloneNode(true))});
  // Move the actual pane, including its live listeners and controls; never clone it.
  const combatBoard=document.querySelector('#combat .initiative-head');
@@ -417,7 +419,7 @@ if(mountPoints.length){
    if(current?.uid!==account.uid)return;
    role=roleDoc.exists()?roleDoc.data().role:"player";
    if(!["owner","dm","player"].includes(role)){warn("Tu cuenta necesita un rol para ver la campaña.");return}
-   isAdmin=role==="owner"||role==="dm";
+   isAdmin=role==="owner"||role==="dm";notebook.hidden=!isAdmin;
    nav.querySelector('[data-mc-view="manage"]').hidden=!isAdmin;
    if(!isAdmin&&active==="manage")active="table";
    if(cancelCampaign)cancelCampaign();
